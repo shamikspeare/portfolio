@@ -1,35 +1,72 @@
-import { useState } from "react";
-import { Download } from "lucide-react";
-import profilePhoto from "../assets/LINKEDIN PP 2.jpg";
+import { useEffect, useState } from "react";
+import { Check, Copy, Download } from "lucide-react";
+import profilePhoto from "../assets/profile.webp";
 import prudexDesktop from "../assets/prudex-desktop.jpg";
 import flashProject from "../assets/flashproject.webp";
 import flashProjectMobile from "../assets/flashproject-mobile.webp";
+import FlashMemory from "../components/FlashMemory";
 import ProjectCard from "../components/ProjectCard";
+import SiteNav from "../components/SiteNav";
+import SkillExplorer from "../components/SkillExplorer";
+
+const EMAIL = "gshamik14@gmail.com";
 
 const sections = [
   { id: "projects", label: "Projects" },
+  { id: "skills", label: "Skills" },
   { id: "resume", label: "Resume" },
   { id: "contact", label: "Contact" },
 ];
 
 const resumes = [
-  { label: "SDE resume", file: "Shamik-Goswami-SDE-Resume.pdf" },
-  { label: "systems engineering resume", file: "Shamik-Goswami-Systems-Resume.pdf" },
+  { label: "Software engineering", file: "Shamik-Goswami-SDE-Resume.pdf" },
+  { label: "Systems engineering", file: "Shamik-Goswami-Systems-Resume.pdf" },
 ];
 
-const skillGroups = [
-  {
-    title: "Languages",
-    skills: ["C", "C++", "Python", "JavaScript", "TypeScript", "Java"],
-  },
-  {
-    title: "Tools",
-    skills: ["KiCad", "STM32", "STM32CubeIDE", "Git", "Linux", "ROS 2", "Arduino", "ESP32", "React", "Node.js"],
-  },
-  {
-    title: "Machine learning",
-    skills: ["TensorFlow", "PyTorch", "Keras", "OpenCV", "NumPy", "Pandas", "Matplotlib"],
-  },
+const skillFields = [
+  { id: "all", label: "All" },
+  { id: "embedded", label: "Embedded" },
+  { id: "software", label: "Software" },
+  { id: "ml", label: "AI and ML" },
+];
+
+const skills = [
+  { name: "C", fields: ["embedded"] },
+  { name: "C++", fields: ["embedded", "software"] },
+  { name: "Verilog", fields: ["embedded"] },
+  { name: "STM32", fields: ["embedded"] },
+  { name: "ARM Cortex-M", fields: ["embedded"] },
+  { name: "FreeRTOS", fields: ["embedded"] },
+  { name: "ESP32", fields: ["embedded"] },
+  { name: "Arduino", fields: ["embedded"] },
+  { name: "SPI", fields: ["embedded"] },
+  { name: "I2C", fields: ["embedded"] },
+  { name: "UART", fields: ["embedded"] },
+  { name: "STM32CubeIDE", fields: ["embedded"] },
+  { name: "KiCad", fields: ["embedded"] },
+  { name: "ROS 2", fields: ["embedded"] },
+  { name: "MATLAB", fields: ["embedded"] },
+  { name: "Linux", fields: ["embedded", "software"] },
+  { name: "Git", fields: ["embedded", "software"] },
+  { name: "Python", fields: ["software", "ml"] },
+  { name: "JavaScript", fields: ["software"] },
+  { name: "TypeScript", fields: ["software"] },
+  { name: "Java", fields: ["software"] },
+  { name: "SQL", fields: ["software"] },
+  { name: "React", fields: ["software"] },
+  { name: "Next.js", fields: ["software"] },
+  { name: "Node.js", fields: ["software"] },
+  { name: "FastAPI", fields: ["software"] },
+  { name: "Docker", fields: ["software"] },
+  { name: "AWS", fields: ["software"] },
+  { name: "PyTorch", fields: ["ml"] },
+  { name: "TensorFlow", fields: ["ml"] },
+  { name: "Keras", fields: ["ml"] },
+  { name: "OpenCV", fields: ["ml"] },
+  { name: "NumPy", fields: ["ml"] },
+  { name: "Pandas", fields: ["ml"] },
+  { name: "Matplotlib", fields: ["ml"] },
+  { name: "RAG", fields: ["ml"] },
 ];
 
 const projects = [
@@ -68,42 +105,90 @@ const projects = [
   },
 ];
 
-const Home = () => {
-  const [activeSection, setActiveSection] = useState("projects");
+const CopyEmailButton = () => {
+  const [copied, setCopied] = useState(false);
 
+  useEffect(() => {
+    if (!copied) return undefined;
+    const timer = setTimeout(() => setCopied(false), 2000);
+    return () => clearTimeout(timer);
+  }, [copied]);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+    } catch {
+      window.location.href = `mailto:${EMAIL}`;
+    }
+  };
+
+  const Icon = copied ? Check : Copy;
   return (
-    <div className="site-shell">
-      <aside className="profile" aria-label="About Shamik">
-        <img
-          className="profile-photo"
-          src={profilePhoto}
-          alt="Shamik Goswami"
-          draggable="false"
-        />
+    <button type="button" className="pill" onClick={copy}>
+      <Icon size={18} aria-hidden="true" />
+      <span aria-live="polite">{copied ? "Copied" : "Copy email"}</span>
+    </button>
+  );
+};
 
-        <div className="profile-copy">
-          <h1>Shamik Goswami</h1>
-          <p className="profile-role">
-            Aspiring embedded / firmware developer <span className="pronouns">(he/him)</span>
-          </p>
-          <p className="profile-about">
-            B.Tech in Electrical &amp; Electronics Engineering at IEM Kolkata. Born 14 July 2004,
-            based in Kolkata, India.
-          </p>
+const Home = () => (
+  <>
+    <SiteNav sections={sections} />
+
+    <main className="frame" id="top">
+      <section className="hero">
+        <img src={profilePhoto} alt="Shamik Goswami" width="96" height="96" />
+        <h1>Shamik Goswami builds firmware and the software around it.</h1>
+        <p>
+          I write STM32 drivers in C and full-stack products in Next.js and FastAPI. I&apos;m
+          studying Electrical and Electronics Engineering at IEM Kolkata, class of 2028.
+        </p>
+        <div className="actions">
+          <a className="pill" href="#resume">Get my resume</a>
+          <a className="pill pill-light" href={`mailto:${EMAIL}`}>Email me</a>
         </div>
+      </section>
 
-        <section className="skills" aria-labelledby="skills-title">
-          <h2 id="skills-title">Skills</h2>
-          {skillGroups.map((group) => (
-            <div key={group.title}>
-              <h3>{group.title}</h3>
-              <p>{group.skills.join(", ")}</p>
-            </div>
+      <FlashMemory initialText="Hi, I'm Shamik. I'd love to work on your firmware." />
+
+      <section className="section" id="projects" aria-labelledby="projects-title">
+        <div className="section-head">
+          <h2 id="projects-title">Projects</h2>
+        </div>
+        <div className="project-list">
+          {projects.map((project) => <ProjectCard key={project.title} project={project} />)}
+        </div>
+      </section>
+
+      <section className="section" id="skills" aria-labelledby="skills-title">
+        <SkillExplorer fields={skillFields} skills={skills} />
+      </section>
+
+      <section className="section" id="resume" aria-labelledby="resume-title">
+        <div className="section-head">
+          <h2 id="resume-title">Resume</h2>
+        </div>
+        <div className="resume-list">
+          {resumes.map(({ label, file }) => (
+            <a
+              key={file}
+              className="resume-download"
+              href={`/resumes/${file}`}
+              aria-label={`Download ${label.toLowerCase()} resume`}
+              download
+            >
+              {label}
+              <Download size={28} strokeWidth={1.75} aria-hidden="true" />
+            </a>
           ))}
-        </section>
+        </div>
+      </section>
 
-        <address className="profile-links">
-          <a href="mailto:gshamik14@gmail.com">gshamik14@gmail.com</a>
+      <section className="section contact" id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Hiring for firmware or software? Let&apos;s talk.</h2>
+        <address>
+          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
           <a href="https://www.linkedin.com/in/shamikspeare/" target="_blank" rel="noopener noreferrer">
             linkedin.com/in/shamikspeare
           </a>
@@ -111,71 +196,10 @@ const Home = () => {
             github.com/shamikspeare
           </a>
         </address>
-      </aside>
-
-      <main className="content">
-        <nav className="section-nav" aria-label="Sections">
-          {sections.map(({ id, label }) => (
-            <button
-              key={id}
-              type="button"
-              aria-pressed={activeSection === id}
-              aria-controls={`${id}-panel`}
-              onClick={() => setActiveSection(id)}
-            >
-              {label}
-            </button>
-          ))}
-        </nav>
-
-        <section
-          className="project-list"
-          id="projects-panel"
-          aria-label="Projects"
-          hidden={activeSection !== "projects"}
-        >
-          {projects.map((project) => <ProjectCard key={project.title} project={project} />)}
-        </section>
-
-        <section
-          className="panel"
-          id="resume-panel"
-          aria-labelledby="resume-title"
-          hidden={activeSection !== "resume"}
-        >
-          <h2 id="resume-title">Resume</h2>
-          <div className="resume-list">
-            {resumes.map(({ label, file }) => (
-              <a key={file} className="button resume-download" href={`/resumes/${file}`} download>
-                <Download size={20} aria-hidden="true" />
-                Download {label}
-              </a>
-            ))}
-          </div>
-        </section>
-
-        <section
-          className="panel"
-          id="contact-panel"
-          aria-labelledby="contact-title"
-          hidden={activeSection !== "contact"}
-        >
-          <h2 id="contact-title">Contact</h2>
-          <address className="contact-links">
-            <p>
-              Email: <a href="mailto:gshamik14@gmail.com">gshamik14@gmail.com</a>
-            </p>
-            <p>
-              LinkedIn:{" "}
-              <a href="https://www.linkedin.com/in/shamikspeare/" target="_blank" rel="noopener noreferrer">
-                linkedin.com/in/shamikspeare
-              </a>
-            </p>
-          </address>
-        </section>
-      </main>
-    </div>
-  );
-};
+        <CopyEmailButton />
+      </section>
+    </main>
+  </>
+);
 
 export default Home;
