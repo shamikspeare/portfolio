@@ -1,21 +1,39 @@
 import { Github } from "lucide-react";
 
 const ProjectCard = ({ project }) => {
-  const { title, summary, contribution, tools, href, image, mobileImage, imageAlt, imageFit } = project;
+  const {
+    title, summary, featuresTitle, features, highlight, contribution, tools, href,
+    image, mobileImage, mobileMedia = "(max-width: 767px)", imageAlt, featured,
+  } = project;
 
   return (
-    <article className="project-card">
-      <picture className={`project-image project-image-${imageFit}`}>
-        {mobileImage && <source media="(max-width: 767px)" srcSet={mobileImage} />}
+    <article className={`project-card${featured ? " project-card-featured" : ""}`}>
+      <picture className="project-image">
+        {mobileImage && <source media={mobileMedia} srcSet={mobileImage} />}
         <img src={image} alt={imageAlt} />
       </picture>
 
       <div className="project-card-body">
         <h2>{title}</h2>
         <p>{summary}</p>
-        <p className="project-contribution">
-          <strong>My part:</strong> {contribution}
-        </p>
+        {features && (
+          <>
+            <h3>{featuresTitle}</h3>
+            <ul className="project-features">
+              {features.map((feature) => <li key={feature}>{feature}</li>)}
+            </ul>
+          </>
+        )}
+        {highlight && (
+          <p>
+            <strong>{highlight.label}</strong> {highlight.text}
+          </p>
+        )}
+        {contribution && (
+          <p className="project-contribution">
+            <strong>My part:</strong> {contribution}
+          </p>
+        )}
         <ul className="project-tools" aria-label={`Tools used in ${title}`}>
           {tools.map((tool) => <li key={tool}>{tool}</li>)}
         </ul>
