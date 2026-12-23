@@ -11,8 +11,8 @@ import SkillExplorer from "../components/SkillExplorer";
 const EMAIL = "gshamik14@gmail.com";
 
 const sections = [
-  { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },
+  { id: "projects", label: "Projects" },
   { id: "resume", label: "Resume" },
   { id: "contact", label: "Contact" },
 ];
@@ -149,6 +149,10 @@ const Home = () => (
         </div>
       </section>
 
+      <section className="section" id="skills" aria-labelledby="skills-title">
+        <SkillExplorer fields={skillFields} skills={skills} />
+      </section>
+
       <section className="section" id="projects" aria-labelledby="projects-title">
         <div className="section-head">
           <h2 id="projects-title">Projects</h2>
@@ -156,10 +160,6 @@ const Home = () => (
         <div className="project-list">
           {projects.map((project) => <ProjectCard key={project.title} project={project} />)}
         </div>
-      </section>
-
-      <section className="section" id="skills" aria-labelledby="skills-title">
-        <SkillExplorer fields={skillFields} skills={skills} />
       </section>
 
       <section className="section" id="resume" aria-labelledby="resume-title">
@@ -183,7 +183,7 @@ const Home = () => (
       </section>
 
       <section className="section contact" id="contact" aria-labelledby="contact-title">
-        <h2 id="contact-title">Hiring for firmware or software? Let&apos;s talk.</h2>
+        <h2 id="contact-title">Want to connect?</h2>
         <address>
           <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
           <a href="https://www.linkedin.com/in/shamikspeare/" target="_blank" rel="noopener noreferrer">
