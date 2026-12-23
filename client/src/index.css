@@ -259,11 +259,11 @@ button:focus-visible {
   display: flex;
   align-items: flex-start;
   gap: 0.25em;
-  min-height: 12rem;
+  min-height: 7rem;
   padding: 1.5rem var(--gutter);
   color: #fff;
   background: var(--red);
-  font-size: clamp(3rem, 15.2vw, 8.8rem);
+  font-size: clamp(2.4rem, 12.16vw, 7.04rem);
   font-weight: 700;
   letter-spacing: -0.06em;
   line-height: 0.85;
@@ -549,7 +549,7 @@ button:focus-visible {
 
   .skill-grid li { height: 4rem; }
 
-  .resume-download { min-height: 18rem; padding-block: 2.5rem; }
+  .resume-download { min-height: 11rem; padding-block: 2rem; }
 
   .contact { padding-block: 6rem 8rem; }
 }
