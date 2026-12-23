@@ -149,8 +149,8 @@ button:focus-visible {
 .hero { padding: 3rem var(--gutter); }
 
 .hero img {
-  width: 4.5rem;
-  height: 4.5rem;
+  width: 9rem;
+  height: 9rem;
   border-radius: 50%;
 }
 
@@ -539,7 +539,7 @@ button:focus-visible {
 
   .hero { padding-block: 5rem 4rem; }
 
-  .hero img { width: 6rem; height: 6rem; }
+  .hero img { width: 12rem; height: 12rem; }
 
   .section-head { padding: 5rem var(--gutter) 2.25rem; }
 
