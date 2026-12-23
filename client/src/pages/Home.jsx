@@ -79,15 +79,6 @@ const Home = () => {
             B.Tech in Electrical &amp; Electronics Engineering at IEM Kolkata. Born 14 July 2004,
             based in Kolkata, India.
           </p>
-          <address className="profile-links">
-            <a href="mailto:gshamik14@gmail.com">gshamik14@gmail.com</a>
-            <a href="https://www.linkedin.com/in/shamikspeare/" target="_blank" rel="noopener noreferrer">
-              linkedin.com/in/shamikspeare
-            </a>
-            <a href="https://github.com/shamikspeare" target="_blank" rel="noopener noreferrer">
-              github.com/shamikspeare
-            </a>
-          </address>
         </div>
 
         <section className="skills" aria-labelledby="skills-title">
@@ -99,6 +90,16 @@ const Home = () => {
             </div>
           ))}
         </section>
+
+        <address className="profile-links">
+          <a href="mailto:gshamik14@gmail.com">gshamik14@gmail.com</a>
+          <a href="https://www.linkedin.com/in/shamikspeare/" target="_blank" rel="noopener noreferrer">
+            linkedin.com/in/shamikspeare
+          </a>
+          <a href="https://github.com/shamikspeare" target="_blank" rel="noopener noreferrer">
+            github.com/shamikspeare
+          </a>
+        </address>
       </aside>
 
       <main className="content">

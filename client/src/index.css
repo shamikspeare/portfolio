@@ -110,7 +110,8 @@ textarea:focus-visible {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line-strong);
   font-style: normal;
 }
 
@@ -311,6 +312,15 @@ textarea:focus-visible {
 }
 
 @media (max-width: 599px) {
+  .profile {
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .profile-photo { width: 6.25rem; }
+
+  .skills { margin-block: 0.5rem; }
+
   .resume-download { width: 100%; }
 }
 
@@ -319,7 +329,8 @@ textarea:focus-visible {
 
   .profile { grid-template-columns: 13rem minmax(0, 1fr); }
 
-  .skills { grid-column: 1 / -1; }
+  .skills,
+  .profile-links { grid-column: 1 / -1; }
 }
 
 @media (min-width: 768px) {
@@ -375,13 +386,18 @@ textarea:focus-visible {
 
 @media (min-width: 1024px) {
   .site-shell {
-    grid-template-columns: 17.5rem minmax(0, 1fr);
+    grid-template-columns: 17.5rem minmax(0, 56rem);
+    justify-content: space-between;
     align-items: start;
+    max-width: 100rem;
     gap: clamp(2.5rem, 5vw, 4rem);
-    padding: 3rem 1.25rem 4rem;
+    padding: 3rem clamp(1.25rem, 2.5vw, 2.5rem) 4rem;
   }
 
   .profile { gap: 1.75rem; }
 
-  .section-nav { margin-bottom: 1.75rem; }
+  .section-nav {
+    justify-content: flex-end;
+    margin-bottom: 1.75rem;
+  }
 }
