@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Download } from "lucide-react";
 import profilePhoto from "../assets/LINKEDIN PP 2.jpg";
-import bmsThumbnail from "../assets/bms_thumbnail.webp";
+import prudexDesktop from "../assets/prudex-desktop.jpg";
+import prudexMobile from "../assets/prudex-mobile.jpg";
 import flashProject from "../assets/flashproject.webp";
 import flashProjectMobile from "../assets/flashproject-mobile.webp";
 import ProjectCard from "../components/ProjectCard";
@@ -34,6 +35,30 @@ const skillGroups = [
 
 const projects = [
   {
+    title: "Prudex",
+    summary:
+      "Prudex lets founders in India stress-test a business idea before spending time and money on it. You describe the product, buyer, problem, price and sales channel, and it builds an interactive board showing what must be true, what helps you and what could go wrong.",
+    featuresTitle: "Core features",
+    features: [
+      "50 simulated buyers with distinct segments and personalities, a sentiment breakdown and one-to-one chat to question their objections.",
+      "Competitor analysis covering the alternatives buyers use today, how crowded the market is and whether the business can last.",
+      "Founder playbook with the risks to fix first, numbers to track and step-by-step actions.",
+      "Market Oracle for questions across the whole board, plus slide export.",
+    ],
+    highlight: {
+      label: "Why it's powerful:",
+      text: "it goes beyond a chatbot's opinion. Market scores are calculated by fixed rules and checked against a corpus of real companies from Y Combinator and Wikidata, and vague ideas are turned back for more detail.",
+    },
+    tools: ["Next.js", "FastAPI"],
+    href: "https://github.com/Namaha-51/pulsegraph-web",
+    image: prudexDesktop,
+    mobileImage: prudexMobile,
+    mobileMedia: "(max-width: 599px)",
+    imageAlt:
+      "Prudex: market and competitor analysis for your idea, shown with a crowd of buyers judging a cup of tea priced at 20 rupees",
+    featured: true,
+  },
+  {
     title: "RTOS-based flash storage controller",
     summary:
       "STM32-based SPI NOR flash controller with read, page-program and sector-erase operations, and a foundation for RTOS scheduling and DMA.",
@@ -43,17 +68,6 @@ const projects = [
     image: flashProject,
     mobileImage: flashProjectMobile,
     imageAlt: "STM32 SPI NOR flash storage controller architecture",
-    imageFit: "cover",
-  },
-  {
-    title: "4S Li-ion BMS",
-    summary: "Compact protection and cell-balancing board for a four-cell lithium-ion pack.",
-    contribution: "PCB design, circuit validation and embedded firmware.",
-    tools: ["KiCad", "Embedded C", "LTspice"],
-    href: "https://github.com/shamikspeare?tab=repositories&q=BMS",
-    image: bmsThumbnail,
-    imageAlt: "Lithium-ion battery management system board",
-    imageFit: "contain",
   },
 ];
 
