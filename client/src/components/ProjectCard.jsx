@@ -4,14 +4,14 @@ import PushpinIcon from "./PushpinIcon";
 const ProjectCard = ({ project }) => {
   const {
     title, summary, featuresTitle, features, highlight, contribution, tools, href,
-    image, mobileImage, mobileMedia = "(max-width: 767px)", imageAlt, featured,
+    image, mobileImage, imageAlt, featured,
   } = project;
 
   return (
     <article className={`project-card${featured ? " project-card-featured" : ""}`}>
       {featured && <PushpinIcon className="project-pin" />}
       <picture className="project-image">
-        {mobileImage && <source media={mobileMedia} srcSet={mobileImage} />}
+        {mobileImage && <source media="(max-width: 767px)" srcSet={mobileImage} />}
         <img src={image} alt={imageAlt} />
       </picture>
 

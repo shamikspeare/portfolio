@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Download } from "lucide-react";
 import profilePhoto from "../assets/LINKEDIN PP 2.jpg";
 import prudexDesktop from "../assets/prudex-desktop.jpg";
-import prudexMobile from "../assets/prudex-mobile.jpg";
 import flashProject from "../assets/flashproject.webp";
 import flashProjectMobile from "../assets/flashproject-mobile.webp";
 import ProjectCard from "../components/ProjectCard";
@@ -52,8 +51,6 @@ const projects = [
     tools: ["Next.js", "FastAPI"],
     href: "https://github.com/Namaha-51/pulsegraph-web",
     image: prudexDesktop,
-    mobileImage: prudexMobile,
-    mobileMedia: "(max-width: 599px)",
     imageAlt:
       "Prudex: market and competitor analysis for your idea, shown with a crowd of buyers judging a cup of tea priced at 20 rupees",
     featured: true,

@@ -239,8 +239,8 @@ textarea:focus-visible {
   z-index: 1;
   top: -1.125rem;
   left: 0.125rem;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 3.025rem;
+  height: 3.025rem;
   pointer-events: none;
 }
 
@@ -401,8 +401,8 @@ textarea:focus-visible {
   .project-pin {
     top: -1.5rem;
     left: 0;
-    width: 3.5rem;
-    height: 3.5rem;
+    width: 3.85rem;
+    height: 3.85rem;
   }
 
   .project-card-featured .project-image {
