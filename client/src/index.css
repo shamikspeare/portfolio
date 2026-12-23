@@ -352,10 +352,16 @@ textarea:focus-visible {
 }
 
 @media (max-width: 599px) {
-  .profile {
-    gap: 1rem;
-    margin-bottom: 1.5rem;
+  .site-shell { gap: 1.25rem; }
+
+  .profile { gap: 1rem; }
+
+  .profile-links {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--line-strong);
   }
+
+  .section-nav { margin-bottom: 1.75rem; }
 
   .profile-photo { width: 6.25rem; }
 
