@@ -564,6 +564,8 @@ button:focus-visible {
 }
 
 @media (min-width: 960px) {
+  .hero img { width: 14rem; height: 14rem; }
+
   :root { --gutter: 2rem; }
 
   .frame { border-inline: 1px solid var(--rule); max-width: calc(60rem + 2px); }
