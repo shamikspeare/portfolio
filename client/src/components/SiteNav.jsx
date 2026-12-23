@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useIndicator } from "../hooks/use-indicator";
 
 /* A section becomes current once its top passes this distance from the viewport top. */
-const ACTIVE_LINE = 180;
+const ACTIVE_LINE = 120;
 
 const SiteNav = ({ sections }) => {
   const [current, setCurrent] = useState(null);
@@ -10,20 +10,22 @@ const SiteNav = ({ sections }) => {
   const [linksRef, indicatorStyle] = useIndicator(hovered ?? current);
 
   useEffect(() => {
+    const topOf = (id) => document.getElementById(id).getBoundingClientRect().top;
     const update = () => {
       const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-      const passed = sections.filter(
-        ({ id }) => document.getElementById(id).getBoundingClientRect().top <= ACTIVE_LINE,
-      );
-      setCurrent((atEnd ? sections : passed).at(-1)?.id ?? null);
+      let active = sections.filter(({ id }) => topOf(id) <= ACTIVE_LINE).at(-1)?.id ?? null;
+      if (atEnd) {
+        // The page can run out before a clicked section reaches the line.
+        const clicked = window.location.hash.slice(1);
+        const stillInView = sections.some(({ id }) => id === clicked) && topOf(clicked) >= 0;
+        active = stillInView ? clicked : sections.at(-1).id;
+      }
+      setCurrent(active);
     };
+    const events = ["scroll", "resize", "hashchange"];
     update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
+    events.forEach((event) => window.addEventListener(event, update, { passive: true }));
+    return () => events.forEach((event) => window.removeEventListener(event, update));
   }, [sections]);
 
   return (
