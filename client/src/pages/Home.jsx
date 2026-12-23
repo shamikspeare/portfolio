@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
-import { Check, Copy, Download } from "lucide-react";
+import { Check, Copy, Download, Mail } from "lucide-react";
+import githubLogo from "../assets/github.svg";
+import linkedinLogo from "../assets/linkedin.svg";
 import profilePhoto from "../assets/profile.webp";
 import prudexDesktop from "../assets/prudex-desktop.jpg";
 import flashProject from "../assets/flashproject.webp";
@@ -17,10 +19,7 @@ const sections = [
   { id: "contact", label: "Contact" },
 ];
 
-const resumes = [
-  { label: "Software engineering", file: "Shamik-Goswami-SDE-Resume.pdf" },
-  { label: "Systems engineering", file: "Shamik-Goswami-Systems-Resume.pdf" },
-];
+const RESUME = "/resumes/Shamik-Goswami-Resume.pdf";
 
 const skillFields = [
   { id: "all", label: "All" },
@@ -162,34 +161,26 @@ const Home = () => (
         </div>
       </section>
 
-      <section className="section" id="resume" aria-labelledby="resume-title">
-        <div className="section-head">
-          <h2 id="resume-title">Resume</h2>
-        </div>
-        <div className="resume-list">
-          {resumes.map(({ label, file }) => (
-            <a
-              key={file}
-              className="resume-download"
-              href={`/resumes/${file}`}
-              aria-label={`Download ${label.toLowerCase()} resume`}
-              download
-            >
-              {label}
-              <Download size={28} strokeWidth={1.75} aria-hidden="true" />
-            </a>
-          ))}
-        </div>
+      <section className="section" id="resume" aria-label="Resume">
+        <a className="resume-download" href={RESUME} aria-label="Download resume" download>
+          Resume
+          <Download size={28} strokeWidth={1.75} aria-hidden="true" />
+        </a>
       </section>
 
       <section className="section contact" id="contact" aria-labelledby="contact-title">
         <h2 id="contact-title">Want to connect?</h2>
         <address>
-          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          <a href={`mailto:${EMAIL}`}>
+            <Mail size={20} aria-hidden="true" />
+            {EMAIL}
+          </a>
           <a href="https://www.linkedin.com/in/shamikspeare/" target="_blank" rel="noopener noreferrer">
+            <img src={linkedinLogo} alt="" width="20" height="20" />
             linkedin.com/in/shamikspeare
           </a>
           <a href="https://github.com/shamikspeare" target="_blank" rel="noopener noreferrer">
+            <img src={githubLogo} alt="" width="20" height="20" />
             github.com/shamikspeare
           </a>
         </address>
