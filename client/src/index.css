@@ -9,7 +9,6 @@
   --ink: #000;
   --text: #33363a;
   --muted: #5c5f63;
-  --faint: #a3a6aa;
   --tag: #ecedee;
   --rule: #e2e3e5;
   --line: #c9cccf;
@@ -48,8 +47,7 @@ p { margin: 0; }
 ::selection { color: #fff; background: var(--ink); }
 
 a:focus-visible,
-button:focus-visible,
-input:focus-visible {
+button:focus-visible {
   outline: 2px solid var(--link);
   outline-offset: 2px;
 }
@@ -212,81 +210,6 @@ input:focus-visible {
 }
 
 .pill-light:hover { border-color: var(--ink); background: var(--surface); }
-
-/* Flash memory */
-
-.flash-grid {
-  display: grid;
-  grid-template-columns: repeat(16, minmax(0, 1fr));
-  gap: 1px;
-  border-block: 1px solid var(--rule);
-  background: var(--rule);
-  cursor: crosshair;
-}
-
-.byte {
-  display: grid;
-  place-items: center;
-  height: 1.75rem;
-  color: var(--faint);
-  background: var(--surface);
-  font-family: "Geist Mono", monospace;
-  font-size: 0.6875rem;
-  /* Erasing sweeps through the addresses. */
-  transition: background 0.5s calc(var(--address) * 4ms), color 0.5s calc(var(--address) * 4ms);
-}
-
-.byte::before { content: attr(data-hex); }
-
-.byte-written {
-  color: #fff;
-  background: var(--ink);
-  transition: background 0.15s, color 0.15s;
-}
-
-.byte:hover {
-  color: var(--ink);
-  background: var(--tag);
-  transition-duration: 0s;
-  transition-delay: 0s;
-}
-
-.byte-written:hover {
-  color: #fff;
-  background: var(--link);
-  font-size: 1rem;
-  font-weight: 600;
-}
-
-.byte:hover::before { content: attr(data-character); }
-
-.flash-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 1rem var(--gutter) 1.5rem;
-}
-
-.flash-controls p {
-  flex: 1 1 100%;
-  margin-bottom: 0.25rem;
-  color: var(--muted);
-  font-size: 0.9375rem;
-}
-
-.flash-controls input {
-  flex: 1 1 8rem;
-  min-width: 0;
-  height: 2.75rem;
-  padding: 0 1.125rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  color: var(--ink);
-  background: var(--surface);
-}
-
-.flash-controls input::placeholder { color: var(--muted); }
 
 /* Skills */
 
@@ -594,12 +517,6 @@ input:focus-visible {
   .hero { padding-block: 5rem 4rem; }
 
   .hero img { width: 6rem; height: 6rem; }
-
-  .byte { height: 2.5rem; font-size: 0.8125rem; }
-
-  .flash-controls { padding-block: 1rem; }
-
-  .flash-controls p { flex: 1 1 14rem; margin: 0; text-wrap: balance; }
 
   .section-head { padding: 5rem var(--gutter) 2.25rem; }
 

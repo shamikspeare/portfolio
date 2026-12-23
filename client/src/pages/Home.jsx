@@ -4,7 +4,6 @@ import profilePhoto from "../assets/profile.webp";
 import prudexDesktop from "../assets/prudex-desktop.jpg";
 import flashProject from "../assets/flashproject.webp";
 import flashProjectMobile from "../assets/flashproject-mobile.webp";
-import FlashMemory from "../components/FlashMemory";
 import ProjectCard from "../components/ProjectCard";
 import SiteNav from "../components/SiteNav";
 import SkillExplorer from "../components/SkillExplorer";
@@ -149,8 +148,6 @@ const Home = () => (
           <a className="pill pill-light" href={`mailto:${EMAIL}`}>Email me</a>
         </div>
       </section>
-
-      <FlashMemory initialText="Hi, I'm Shamik. I'd love to work on your firmware." />
 
       <section className="section" id="projects" aria-labelledby="projects-title">
         <div className="section-head">
