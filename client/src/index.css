@@ -228,7 +228,27 @@ textarea:focus-visible {
 .project-image img { object-fit: cover; }
 
 /* The featured card shows its whole poster, tall on phones and wide above. */
-.project-card-featured .project-image { aspect-ratio: auto; }
+/* The pin overhangs the card, so the image rounds its own corners instead. */
+.project-card-featured {
+  position: relative;
+  overflow: visible;
+}
+
+.project-pin {
+  position: absolute;
+  z-index: 1;
+  top: -1.125rem;
+  left: 0.125rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  pointer-events: none;
+}
+
+.project-card-featured .project-image {
+  aspect-ratio: auto;
+  overflow: hidden;
+  border-radius: 3px 3px 0 0;
+}
 
 .project-card-featured .project-image img {
   display: block;
@@ -378,7 +398,15 @@ textarea:focus-visible {
 
   .project-card-featured { display: block; }
 
+  .project-pin {
+    top: -1.5rem;
+    left: 0;
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+
   .project-card-featured .project-image {
+    border-radius: 5px 5px 0 0;
     border-right: 0;
     border-bottom: 1px solid var(--line);
   }
