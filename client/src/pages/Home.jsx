@@ -1,10 +1,16 @@
 import { useState } from "react";
-import { ArrowUpRight, Download, Github, MoveRight, Settings } from "lucide-react";
 import profilePhoto from "../assets/LINKEDIN PP 2.jpg";
 import bmsThumbnail from "../assets/bms_thumbnail.webp";
 import flashProject from "../assets/flashproject.webp";
 import flashProjectMobile from "../assets/flashproject-mobile.webp";
 import Contact from "../components/Contact";
+import ProjectCard from "../components/ProjectCard";
+
+const sections = [
+  { id: "projects", label: "Projects" },
+  { id: "resume", label: "Resume" },
+  { id: "contact", label: "Contact" },
+];
 
 const skillGroups = [
   {
@@ -13,216 +19,131 @@ const skillGroups = [
   },
   {
     title: "Tools",
-    skills: ["Kicad", "STM32", "STM32CubeIDE", "Git", "Linux", "ROS 2", "Arduino", "ESP32", "React", "Node.js"],
+    skills: ["KiCad", "STM32", "STM32CubeIDE", "Git", "Linux", "ROS 2", "Arduino", "ESP32", "React", "Node.js"],
   },
   {
-    title: "Machine Learning",
+    title: "Machine learning",
     skills: ["TensorFlow", "PyTorch", "Keras", "OpenCV", "NumPy", "Pandas", "Matplotlib"],
   },
 ];
 
-const Home = () => {
-  const [activeSection, setActiveSection] = useState(null);
+const projects = [
+  {
+    title: "RTOS-based flash storage controller",
+    summary:
+      "STM32-based SPI NOR flash controller with read, page-program and sector-erase operations, and a foundation for RTOS scheduling and DMA.",
+    contribution: "bare-metal firmware, SPI driver and flash memory interface.",
+    tools: ["STM32", "Embedded C", "SPI NOR", "FreeRTOS"],
+    href: "https://github.com/shamikspeare/rtos-based-flash-storage-controller",
+    image: flashProject,
+    mobileImage: flashProjectMobile,
+    imageAlt: "STM32 SPI NOR flash storage controller architecture",
+    imageFit: "cover",
+  },
+  {
+    title: "4S Li-ion BMS",
+    summary: "Compact protection and cell-balancing board for a four-cell lithium-ion pack.",
+    contribution: "PCB design, circuit validation and embedded firmware.",
+    tools: ["KiCad", "Embedded C", "LTspice"],
+    href: "https://github.com/shamikspeare?tab=repositories&q=BMS",
+    image: bmsThumbnail,
+    imageAlt: "Lithium-ion battery management system board",
+    imageFit: "contain",
+  },
+];
 
-  const toggleSection = (section) => {
-    setActiveSection((current) => current === section ? null : section);
-  };
+const Home = () => {
+  const [activeSection, setActiveSection] = useState("projects");
 
   return (
-    <main className="site-shell">
-      <section className="hero" aria-labelledby="hero-title">
-        <div className="hero-intro">
-          <aside className="profile-card" aria-label="Profile photo and location">
-            <img
-              className="hero-photo"
-              src={profilePhoto}
-              alt="Shamik Goswami"
-              draggable="false"
-            />
-            <p className="profile-location">Kolkata, India</p>
-          </aside>
+    <div className="site-shell">
+      <aside className="profile" aria-label="About Shamik">
+        <img
+          className="profile-photo"
+          src={profilePhoto}
+          alt="Shamik Goswami"
+          draggable="false"
+        />
 
-          <div className="hero-copy">
-            <div className="hero-name-row">
-              <h1 id="hero-title">Shamik Goswami</h1>
-              <span className="pronouns">he/him</span>
-            </div>
-            <p className="hero-role">Aspiring Embedded / Firmware Developer</p>
-            <p className="hero-meta">
-              <span>B.Tech in Electrical &amp; Electronics Engineering, IEM Kolkata</span>
-              <span className="hero-personal-meta">
-                14 July 2004 <span aria-hidden="true">·</span> Age 22
-              </span>
-            </p>
-
-            <div className="skills-browser is-open">
-              <div className="skills-heading">
-                <div className="skills-heading-label">
-                  <span className="skills-icon" aria-hidden="true">
-                    <Settings size={16} strokeWidth={1.9} />
-                  </span>
-                  <span className="skills-title">Skills</span>
-                </div>
-              </div>
-
-              <div className="top-skills" aria-label="Top skills">
-                <span>C</span><span>Kicad</span><span>STM32</span>
-                <span>Linux</span><span>C++</span>
-              </div>
-
-              <div className="skills-content" id="skills-content">
-                {skillGroups.map((group) => (
-                  <section className="skill-group" key={group.title}>
-                    <h2>{group.title}</h2>
-                    <div className="skill-pills">
-                      {group.skills.map((skill) => <span key={skill}>{skill}</span>)}
-                    </div>
-                  </section>
-                ))}
-              </div>
-            </div>
-          </div>
+        <div className="profile-copy">
+          <h1>Shamik Goswami</h1>
+          <p className="profile-role">
+            Aspiring embedded / firmware developer <span className="pronouns">(he/him)</span>
+          </p>
+          <p className="profile-about">
+            B.Tech in Electrical &amp; Electronics Engineering at IEM Kolkata. Born 14 July 2004,
+            based in Kolkata, India.
+          </p>
+          <address className="profile-links">
+            <a href="mailto:gshamik14@gmail.com">gshamik14@gmail.com</a>
+            <a href="https://www.linkedin.com/in/shamikspeare/" target="_blank" rel="noopener noreferrer">
+              linkedin.com/in/shamikspeare
+            </a>
+            <a href="https://github.com/shamikspeare" target="_blank" rel="noopener noreferrer">
+              github.com/shamikspeare
+            </a>
+          </address>
         </div>
 
-        <nav className="hero-nav" aria-label="Primary navigation">
-          <button
-            type="button"
-            className={`nav-toggle${activeSection === "projects" ? " is-active" : ""}`}
-            aria-expanded={activeSection === "projects"}
-            aria-controls="projects-panel"
-            onClick={() => toggleSection("projects")}
-          >
-            <span>Projects</span>
-            <MoveRight className="nav-long-arrow" size={21} strokeWidth={1.8} aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            className={`nav-toggle${activeSection === "contact" ? " is-active" : ""}`}
-            aria-expanded={activeSection === "contact"}
-            aria-controls="contact-panel"
-            onClick={() => toggleSection("contact")}
-          >
-            <span>Contact</span>
-            <MoveRight className="nav-long-arrow" size={21} strokeWidth={1.8} aria-hidden="true" />
-          </button>
-          <a
-            href="mailto:gshamik14@gmail.com?subject=Resume%20request"
-            aria-label="Request Shamik's resume by email"
-          >
-            <span>Resume</span>
-            <Download className="nav-action-icon" size={23} strokeWidth={1.8} aria-hidden="true" />
-          </a>
-          <a
-            href="https://github.com/shamikspeare"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span>GitHub</span>
-            <Github className="nav-action-icon" size={23} strokeWidth={1.8} aria-hidden="true" />
-          </a>
+        <section className="skills" aria-labelledby="skills-title">
+          <h2 id="skills-title">Skills</h2>
+          {skillGroups.map((group) => (
+            <div key={group.title}>
+              <h3>{group.title}</h3>
+              <p>{group.skills.join(", ")}</p>
+            </div>
+          ))}
+        </section>
+      </aside>
+
+      <main className="content">
+        <nav className="section-nav" aria-label="Sections">
+          {sections.map(({ id, label }) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={activeSection === id}
+              aria-controls={`${id}-panel`}
+              onClick={() => setActiveSection(id)}
+            >
+              {label}
+            </button>
+          ))}
         </nav>
 
-        <div className={`projects-panel-shell${activeSection === "projects" ? " is-open" : ""}`}>
-          <section
-            className="projects-panel"
-            id="projects-panel"
-            aria-label="Projects"
-            aria-hidden={activeSection !== "projects"}
-            inert={activeSection !== "projects"}
-          >
-            <article className="project-card flash-project-card">
-              <div className="project-image-stage">
-                <picture>
-                  <source media="(max-width: 767px)" srcSet={flashProjectMobile} />
-                  <img
-                    src={flashProject}
-                    alt="STM32 SPI NOR flash storage controller architecture"
-                  />
-                </picture>
-              </div>
-              <div className="project-card-body">
-                <p className="project-category">Embedded systems · Firmware</p>
-                <h2>RTOS-Based Flash Storage Controller</h2>
-                <p className="project-summary">
-                  STM32-based SPI NOR flash controller implementing read, page-program,
-                  and sector-erase operations, with a foundation for RTOS scheduling and DMA.
-                </p>
+        <section
+          className="project-list"
+          id="projects-panel"
+          aria-label="Projects"
+          hidden={activeSection !== "projects"}
+        >
+          {projects.map((project) => <ProjectCard key={project.title} project={project} />)}
+        </section>
 
-                <div className="project-contribution">
-                  <p>My contribution</p>
-                  <span>Bare-metal firmware · SPI driver · Flash memory interface</span>
-                </div>
+        <section
+          className="panel"
+          id="resume-panel"
+          aria-labelledby="resume-title"
+          hidden={activeSection !== "resume"}
+        >
+          <h2 id="resume-title">Resume</h2>
+          <p>Email me and I will send you a copy.</p>
+          <a className="text-link" href="mailto:gshamik14@gmail.com?subject=Resume%20request">
+            Request my resume
+          </a>
+        </section>
 
-                <ul className="project-tools" aria-label="Flash storage controller tools">
-                  <li>STM32</li>
-                  <li>Embedded C</li>
-                  <li>SPI NOR</li>
-                  <li>FreeRTOS</li>
-                </ul>
-
-                <a
-                  className="project-github-link"
-                  href="https://github.com/shamikspeare/rtos-based-flash-storage-controller"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Github className="project-github-icon" size={22} strokeWidth={1.9} />
-                  <span>GitHub</span>
-                  <ArrowUpRight className="project-link-arrow" size={20} strokeWidth={1.9} />
-                </a>
-              </div>
-            </article>
-
-            <article className="project-card">
-              <div className="project-image-stage">
-                <img src={bmsThumbnail} alt="4S lithium-ion battery management system board" />
-              </div>
-              <div className="project-card-body">
-                <p className="project-category">Power electronics · Embedded</p>
-                <h2>4S Li-ion BMS</h2>
-                <p className="project-summary">
-                  Compact protection and cell-balancing board for a four-cell lithium-ion pack.
-                </p>
-
-                <div className="project-contribution">
-                  <p>My contribution</p>
-                  <span>PCB design · Circuit validation · Embedded firmware</span>
-                </div>
-
-                <ul className="project-tools" aria-label="Project tools">
-                  <li>KiCad</li>
-                  <li>Embedded C</li>
-                  <li>LTspice</li>
-                </ul>
-
-                <a
-                  className="project-github-link"
-                  href="https://github.com/shamikspeare?tab=repositories&q=BMS"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Github className="project-github-icon" size={22} strokeWidth={1.9} />
-                  <span>GitHub</span>
-                  <ArrowUpRight className="project-link-arrow" size={20} strokeWidth={1.9} />
-                </a>
-              </div>
-            </article>
-          </section>
-        </div>
-
-        <div className={`contact-panel-shell${activeSection === "contact" ? " is-open" : ""}`}>
-          <section
-            className="contact-panel"
-            id="contact-panel"
-            aria-label="Contact Shamik"
-            aria-hidden={activeSection !== "contact"}
-            inert={activeSection !== "contact"}
-          >
-            <Contact />
-          </section>
-        </div>
-      </section>
-    </main>
+        <section
+          className="panel"
+          id="contact-panel"
+          aria-labelledby="contact-title"
+          hidden={activeSection !== "contact"}
+        >
+          <h2 id="contact-title">Contact</h2>
+          <Contact />
+        </section>
+      </main>
+    </div>
   );
 };
 

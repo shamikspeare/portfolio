@@ -36,62 +36,47 @@ const Contact = () => {
   };
 
   return (
-    <div className="contact-card">
-      <div className="contact-links" aria-label="Direct contact links">
-        <a href="mailto:gshamik14@gmail.com">Email</a>
-        <a
-          href="https://www.linkedin.com/in/shamikspeare/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          LinkedIn
-        </a>
+    <form className="contact-form" onSubmit={handleSubmit}>
+      <label>
+        Name
+        <input
+          name="name"
+          type="text"
+          required
+          autoComplete="name"
+          value={formData.name}
+          onChange={handleChange}
+        />
+      </label>
+
+      <label>
+        Email
+        <input
+          name="email"
+          type="email"
+          required
+          autoComplete="email"
+          value={formData.email}
+          onChange={handleChange}
+        />
+      </label>
+
+      <label className="contact-message">
+        Message
+        <textarea
+          name="message"
+          required
+          rows={5}
+          value={formData.message}
+          onChange={handleChange}
+        />
+      </label>
+
+      <div className="contact-form-footer">
+        <button className="button" type="submit">Send message</button>
+        <p role="status" aria-live="polite">{status}</p>
       </div>
-
-      <form className="contact-form" onSubmit={handleSubmit}>
-        <label>
-          <span>Email</span>
-          <input
-            name="email"
-            type="email"
-            required
-            autoComplete="email"
-            placeholder="you@example.com"
-            value={formData.email}
-            onChange={handleChange}
-          />
-        </label>
-
-        <label>
-          <span>Name</span>
-          <input
-            name="name"
-            type="text"
-            required
-            autoComplete="name"
-            placeholder="Your name"
-            value={formData.name}
-            onChange={handleChange}
-          />
-        </label>
-
-        <label>
-          <span>Message</span>
-          <textarea
-            name="message"
-            required
-            placeholder="Write your message"
-            value={formData.message}
-            onChange={handleChange}
-          />
-        </label>
-
-        <div className="contact-form-footer">
-          <button type="submit">Send message</button>
-          <p role="status" aria-live="polite">{status}</p>
-        </div>
-      </form>
-    </div>
+    </form>
   );
 };
 

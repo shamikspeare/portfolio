@@ -1,0 +1,36 @@
+import { Github } from "lucide-react";
+
+const ProjectCard = ({ project }) => {
+  const { title, summary, contribution, tools, href, image, mobileImage, imageAlt, imageFit } = project;
+
+  return (
+    <article className="project-card">
+      <picture className={`project-image project-image-${imageFit}`}>
+        {mobileImage && <source media="(max-width: 767px)" srcSet={mobileImage} />}
+        <img src={image} alt={imageAlt} />
+      </picture>
+
+      <div className="project-card-body">
+        <h2>{title}</h2>
+        <p>{summary}</p>
+        <p className="project-contribution">
+          <strong>My part:</strong> {contribution}
+        </p>
+        <ul className="project-tools" aria-label={`Tools used in ${title}`}>
+          {tools.map((tool) => <li key={tool}>{tool}</li>)}
+        </ul>
+        <a
+          className="button project-github-link"
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Github size={20} fill="currentColor" strokeWidth={1.5} aria-hidden="true" />
+          View on GitHub
+        </a>
+      </div>
+    </article>
+  );
+};
+
+export default ProjectCard;
