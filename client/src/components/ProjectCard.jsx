@@ -1,4 +1,5 @@
 import { Github } from "lucide-react";
+import PushpinIcon from "./PushpinIcon";
 
 const ProjectCard = ({ project }) => {
   const {
@@ -8,6 +9,7 @@ const ProjectCard = ({ project }) => {
 
   return (
     <article className={`project-card${featured ? " project-card-featured" : ""}`}>
+      {featured && <PushpinIcon className="project-pin" />}
       <picture className="project-image">
         {mobileImage && <source media={mobileMedia} srcSet={mobileImage} />}
         <img src={image} alt={imageAlt} />
