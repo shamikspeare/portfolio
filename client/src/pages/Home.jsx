@@ -1,15 +1,20 @@
 import { useState } from "react";
+import { Download } from "lucide-react";
 import profilePhoto from "../assets/LINKEDIN PP 2.jpg";
 import bmsThumbnail from "../assets/bms_thumbnail.webp";
 import flashProject from "../assets/flashproject.webp";
 import flashProjectMobile from "../assets/flashproject-mobile.webp";
-import Contact from "../components/Contact";
 import ProjectCard from "../components/ProjectCard";
 
 const sections = [
   { id: "projects", label: "Projects" },
   { id: "resume", label: "Resume" },
   { id: "contact", label: "Contact" },
+];
+
+const resumes = [
+  { label: "SDE resume", file: "Shamik-Goswami-SDE-Resume.pdf" },
+  { label: "systems engineering resume", file: "Shamik-Goswami-Systems-Resume.pdf" },
 ];
 
 const skillGroups = [
@@ -127,10 +132,14 @@ const Home = () => {
           hidden={activeSection !== "resume"}
         >
           <h2 id="resume-title">Resume</h2>
-          <p>Email me and I will send you a copy.</p>
-          <a className="text-link" href="mailto:gshamik14@gmail.com?subject=Resume%20request">
-            Request my resume
-          </a>
+          <div className="resume-list">
+            {resumes.map(({ label, file }) => (
+              <a key={file} className="button resume-download" href={`/resumes/${file}`} download>
+                <Download size={20} aria-hidden="true" />
+                Download {label}
+              </a>
+            ))}
+          </div>
         </section>
 
         <section
@@ -140,7 +149,17 @@ const Home = () => {
           hidden={activeSection !== "contact"}
         >
           <h2 id="contact-title">Contact</h2>
-          <Contact />
+          <address className="contact-links">
+            <p>
+              Email: <a href="mailto:gshamik14@gmail.com">gshamik14@gmail.com</a>
+            </p>
+            <p>
+              LinkedIn:{" "}
+              <a href="https://www.linkedin.com/in/shamikspeare/" target="_blank" rel="noopener noreferrer">
+                linkedin.com/in/shamikspeare
+              </a>
+            </p>
+          </address>
         </section>
       </main>
     </div>
