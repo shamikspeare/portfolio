@@ -3,12 +3,19 @@ import PushpinIcon from "./PushpinIcon";
 
 const ProjectCard = ({ project }) => {
   const {
-    title, summary, featuresTitle, features, highlight, contribution, tools, href,
-    image, mobileImage, imageAlt, featured,
+    title, summary, sections = [], featuresTitle, features, highlight, contribution, tools, href,
+    image, mobileImage, imageAlt, wide, featured, theme,
   } = project;
 
+  const className = [
+    "project-card",
+    wide && "project-card-wide",
+    featured && "project-card-featured",
+    theme && `project-card-${theme}`,
+  ].filter(Boolean).join(" ");
+
   return (
-    <article className={`project-card${featured ? " project-card-featured" : ""}`}>
+    <article className={className}>
       {featured && <PushpinIcon className="project-pin" />}
       <picture className="project-image">
         {mobileImage && <source media="(max-width: 767px)" srcSet={mobileImage} />}
@@ -18,6 +25,12 @@ const ProjectCard = ({ project }) => {
       <div className="project-card-body">
         <h2>{title}</h2>
         <p>{summary}</p>
+        {sections.map((section) => (
+          <div key={section.title}>
+            <h3>{section.title}</h3>
+            <p>{section.text}</p>
+          </div>
+        ))}
         {features && (
           <>
             <h3>{featuresTitle}</h3>

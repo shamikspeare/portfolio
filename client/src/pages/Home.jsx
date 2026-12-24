@@ -4,6 +4,7 @@ import githubLogo from "../assets/github.svg";
 import linkedinLogo from "../assets/linkedin.svg";
 import profilePhoto from "../assets/profile.webp";
 import prudexDesktop from "../assets/prudex-desktop.jpg";
+import checkItBanner from "../assets/checkit.webp";
 import flashProject from "../assets/flashproject.webp";
 import flashProjectMobile from "../assets/flashproject-mobile.webp";
 import ProjectCard from "../components/ProjectCard";
@@ -88,7 +89,53 @@ const projects = [
     image: prudexDesktop,
     imageAlt:
       "Prudex: market and competitor analysis for your idea, shown with a crowd of buyers judging a cup of tea priced at 20 rupees",
+    wide: true,
     featured: true,
+  },
+  {
+    title: "Check it",
+    summary:
+      "Check it is a Chrome extension that fact-checks what you're watching or reading. Play a video, snip part of the screen, paste a link or type a claim, and it shows how true it is, how confident it is and which sources back or dispute it. For political content, it also shows the left-right leaning.",
+    sections: [
+      {
+        title: "The problem it solves",
+        text: "False and slanted claims spread through reels, screenshots and headlines faster than anyone can verify them. Checking one by hand means leaving the page, searching several outlets and guessing which to trust.",
+      },
+      {
+        title: "Why it's unique",
+        text: "It goes beyond a chatbot's opinion. It compares each claim with published news, a dedicated model judges whether each source supports or disputes it, and the truth score is calculated by fixed rules in code. When there isn't enough evidence, it says so.",
+      },
+    ],
+    featuresTitle: "Core features",
+    features: [
+      "Four ways to check: tab audio, screen snip, article link and typed text.",
+      "Video checks that turn speech into a transcript and reject songs and memes without a real claim.",
+      "Screenshot reading with OCR.",
+      "Truth score, confidence score and source list for every check.",
+      "Separates facts from opinions and checks up to three facts.",
+      "Left-right political meter, shown only for political content.",
+      "Same-story filtering, so unrelated articles aren't counted.",
+      "Professional fact-check verdicts, when available.",
+      "Source summaries, with each fact verified against a quote.",
+      "For article links, a framing check for misleading wording or missing details.",
+      "Dashboard with history and overview, plus Recheck for new coverage.",
+      "Incognito mode, and no sign-up needed.",
+      "A custom web scraper for fetching articles from chosen publishers in India, the US, the UK and Australia (in progress).",
+    ],
+    tools: [
+      "React",
+      "Chrome Extension (Manifest V3)",
+      "FastAPI",
+      "PyTorch and Hugging Face (DeBERTa, MiniLM, Longformer)",
+      "Groq (LLM and Whisper)",
+      "Neon Postgres",
+    ],
+    href: "https://github.com/shamikspeare/Check-it",
+    image: checkItBanner,
+    imageAlt:
+      "Check it before you believe it: a scale weighing an article against what sources say, with the claim rated 12% true",
+    wide: true,
+    theme: "pink",
   },
   {
     title: "RTOS-based flash storage controller",

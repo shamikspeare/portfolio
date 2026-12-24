@@ -367,7 +367,7 @@ button:focus-visible {
 
 .project-image img { object-fit: cover; }
 
-/* The featured card shows its whole poster. The pin overhangs the card, so the image rounds its own corners instead. */
+/* The featured card has a pin that overhangs it, so the image rounds its own corners instead. */
 .project-card-featured {
   position: relative;
   overflow: visible;
@@ -384,12 +384,14 @@ button:focus-visible {
 }
 
 .project-card-featured .project-image {
-  aspect-ratio: auto;
   overflow: hidden;
   border-radius: 3px 3px 0 0;
 }
 
-.project-card-featured .project-image img {
+/* Wide cards show their whole poster above the text. */
+.project-card-wide .project-image { aspect-ratio: auto; }
+
+.project-card-wide .project-image img {
   display: block;
   height: auto;
   aspect-ratio: 16 / 9;
@@ -400,14 +402,22 @@ button:focus-visible {
   background: linear-gradient(135deg, rgb(134 239 172 / 0.35), rgb(147 197 253 / 0.4));
 }
 
-.project-card-featured .project-tools li { background: rgb(255 255 255 / 0.65); }
-
-/* A gray to blue wash behind the text of the other cards. */
-.project-card:not(.project-card-featured) .project-card-body {
+/* A gray to blue wash behind the text of the standard cards. */
+.project-card:not(.project-card-wide) .project-card-body {
   background: linear-gradient(135deg, rgb(148 163 184 / 0.28), rgb(147 197 253 / 0.4));
 }
 
-.project-card:not(.project-card-featured) .project-tools li { background: rgb(255 255 255 / 0.65); }
+/* Soft pools of pink that melt into each other, from the Check it poster. */
+.project-card-pink .project-card-body {
+  background:
+    radial-gradient(60% 45% at 100% 0%, rgb(255 86 154 / 0.6), transparent),
+    radial-gradient(65% 40% at 0% 30%, rgb(255 194 222 / 0.9), transparent),
+    radial-gradient(60% 40% at 95% 62%, rgb(255 158 200 / 0.75), transparent),
+    radial-gradient(75% 40% at 10% 100%, rgb(255 105 168 / 0.55), transparent),
+    #ffeaf3;
+}
+
+.project-card .project-tools li { background: rgb(255 255 255 / 0.65); }
 
 .project-card h3 {
   margin-top: 0.25rem;
@@ -492,7 +502,7 @@ button:focus-visible {
     object-fit: contain;
   }
 
-  .project-card-featured { display: block; }
+  .project-card-wide { display: block; }
 
   .project-pin {
     top: -1.5rem;
@@ -503,11 +513,14 @@ button:focus-visible {
 
   .project-card-featured .project-image {
     border-radius: 5px 5px 0 0;
+  }
+
+  .project-card-wide .project-image {
     border-right: 0;
     border-bottom: 1px solid var(--line);
   }
 
-  .project-card-featured .project-image img { aspect-ratio: 16 / 9; }
+  .project-card-wide .project-image img { aspect-ratio: 16 / 9; }
 
   .project-card-body {
     align-items: flex-start;
