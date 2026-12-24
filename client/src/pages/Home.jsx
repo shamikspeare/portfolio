@@ -95,7 +95,7 @@ const projects = [
   {
     title: "Check it",
     summary:
-      "Check it is a Chrome extension that fact-checks what you're watching or reading. Play a video, snip part of the screen, paste a link or type a claim, and it shows how true it is, how confident it is and which sources back or dispute it. For political content, it also shows the left-right leaning.",
+      "Check it is a Chrome extension that fact-checks what you're watching or reading. Play a video, snip part of the screen, paste a link or type a claim, and it shows how true it is, how confident it is and which sources back or dispute it. For political content, it also shows the left-right leaning. Under the hood: speech-to-text, OCR, claim extraction, same-story filtering, framing checks, professional fact-check verdicts, a history dashboard, incognito mode and a custom web scraper for news publishers (in progress).",
     sections: [
       {
         title: "The problem it solves",
@@ -109,18 +109,9 @@ const projects = [
     featuresTitle: "Core features",
     features: [
       "Four ways to check: tab audio, screen snip, article link and typed text.",
-      "Video checks that turn speech into a transcript and reject songs and memes without a real claim.",
-      "Screenshot reading with OCR.",
       "Truth score, confidence score and source list for every check.",
-      "Separates facts from opinions and checks up to three facts.",
       "Left-right political meter, shown only for political content.",
-      "Same-story filtering, so unrelated articles aren't counted.",
-      "Professional fact-check verdicts, when available.",
       "Source summaries, with each fact verified against a quote.",
-      "For article links, a framing check for misleading wording or missing details.",
-      "Dashboard with history and overview, plus Recheck for new coverage.",
-      "Incognito mode, and no sign-up needed.",
-      "A custom web scraper for fetching articles from chosen publishers in India, the US, the UK and Australia (in progress).",
     ],
     tools: [
       "React",
